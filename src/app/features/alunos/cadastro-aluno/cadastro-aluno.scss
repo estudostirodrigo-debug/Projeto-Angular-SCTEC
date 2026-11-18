@@ -22,15 +22,15 @@
 .area-resumo { grid-area: resumo; }
 
 // TODO 6 - parte B: campos em 1 coluna no celular e 2 colunas a partir do tablet (md):
-//   .grade {
-//     display: grid;
-//     grid-template-columns: 1fr;
-//     column-gap: espaco(2);
-//
-//     @include a-partir-de(md) {
-//       grid-template-columns: 1fr 1fr;
-//     }
-//   }
+  .grade {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: espaco(2);
+
+    @include a-partir-de(md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 
 .linha-cep {
   display: flex;
