@@ -92,7 +92,7 @@
     -->
     <dl>
       <dt>Nome</dt>
-      <dd>{{ aluno.nome }}</dd> <!-- TODO 4: uppercase -->
+      <dd>{{ aluno.nome | uppercase }}</dd> <!-- TODO 4: uppercase -->
 
       <dt>E-mail</dt>
       <dd>{{ aluno.email }}</dd>
@@ -101,10 +101,10 @@
       <dd>{{ aluno.curso }}</dd>
 
       <dt>CEP</dt>
-      <dd>{{ aluno.cep }}</dd> <!-- TODO 4: cep (personalizado) -->
+      <dd>{{ aluno.cep | cep }}</dd> <!-- TODO 4: cep (personalizado) -->
 
       <dt>Cadastrado em</dt>
-      <dd>{{ aluno.cadastradoEm }}</dd> <!-- TODO 4: date -->
+      <dd>{{ aluno.cadastradoEm | date: 'dd/MM/yyyy HH:mm' }}</dd> <!-- TODO 4: date -->
     </dl>
   </section>
 }
