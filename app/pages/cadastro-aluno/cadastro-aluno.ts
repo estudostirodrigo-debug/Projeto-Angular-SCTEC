@@ -24,15 +24,15 @@ export class CadastroAluno {
   readonly cursos = ['Angular', 'React', 'Java', 'Python', 'Banco de Dados'];
 
   // TODO 3 (REACTIVE FORMS): troque a linha "form = this.fb.group({});" pelo grupo com os 5 campos:
-  //   form = this.fb.group({
-  //     nome:     ['', [Validators.required, Validators.minLength(3)]],
-  //     email:    ['', [Validators.required, Validators.email]],
-  //     telefone: ['', [Validators.required, Validators.pattern(/^\d{10,11}$/)]],
-  //     curso:    ['', Validators.required],
-  //     cep:      ['', [Validators.required, Validators.pattern(/^\d{8}$/)]],
-  //   });
+     form = this.fb.group({
+       nome:     ['', [Validators.required, Validators.minLength(3)]],
+       email:    ['', [Validators.required, Validators.email]],
+       telefone: ['', [Validators.required, Validators.pattern(/^\d{10,11}$/)]],
+       curso:    ['', Validators.required],
+       cep:      ['', [Validators.required, Validators.pattern(/^\d{8}$/)]],
+     });
   // Os nomes (nome, email, telefone, curso, cep) precisam ser IGUAIS aos formControlName do HTML.
-  form = this.fb.group({});
+  //form = this.fb.group({});
 
   // Estado da tela com signals (o HTML atualiza sozinho quando o valor muda).
   alunoSalvo = signal<Aluno | null>(null);
@@ -74,21 +74,21 @@ export class CadastroAluno {
     }
 
     // TODO 5 (API) - parte B: APAGUE a linha "this.erroCep.set('A busca...')" abaixo e escreva no lugar:
-    //   this.carregando.set(true);
-    //   this.cepService.buscar(cep).subscribe({
-    //     next: (resposta) => {
-    //       this.carregando.set(false);
-    //       if (resposta.erro) {
-    //         this.erroCep.set('CEP não encontrado.');
-    //         return;
-    //       }
-    //       this.endereco.set(resposta);
-    //     },
-    //     error: () => {
-    //       this.carregando.set(false);
-    //       this.erroCep.set('Não foi possível consultar o CEP. Verifique a internet.');
-    //     },
-    //   });
+       this.carregando.set(true);
+       this.cepService.buscar(cep).subscribe({
+         next: (resposta) => {
+           this.carregando.set(false);
+           if (resposta.erro) {
+             this.erroCep.set('CEP não encontrado.');
+             return;
+           }
+           this.endereco.set(resposta);
+         },
+         error: () => {
+          this.carregando.set(false);
+          this.erroCep.set('Não foi possível consultar o CEP. Verifique a internet.');
+         },
+       });
     // Lembre: sem .subscribe() a requisição NÃO sai (Observable é "preguiçoso").
     this.erroCep.set('A busca de CEP ainda não foi conectada: faça o TODO 5.');
   }
